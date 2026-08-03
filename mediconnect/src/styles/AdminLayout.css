@@ -1,0 +1,78 @@
+/* 管理员端后台布局：蓝灰色系 */
+.admin-layout {
+  min-height: 100vh;
+}
+
+.admin-sider {
+  background: #001529 !important;
+}
+
+.admin-sider .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-logo {
+  height: 64px;
+  line-height: 64px;
+  padding: 0 24px;
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  background: rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-menu {
+  flex: 1;
+  margin-top: 16px;
+  border-right: none !important;
+  background: transparent !important;
+}
+
+.admin-menu .ant-menu-item {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.admin-menu .ant-menu-item-selected {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  background: #001529 !important;
+  color: #fff;
+}
+
+.admin-header-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.admin-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-logout-btn {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.admin-logout-btn:hover {
+  color: #fff !important;
+}
+
+.admin-content {
+  margin: 0;
+  padding: 24px;
+  min-height: calc(100vh - 64px);
+  background: #f0f2f5;
+}

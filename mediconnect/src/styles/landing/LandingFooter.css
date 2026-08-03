@@ -1,0 +1,134 @@
+/* 落地页底部 */
+.landing-footer {
+  margin-top: auto;
+  border-top: 1px solid rgba(24, 144, 255, 0.12);
+  background: #012043;
+}
+
+.landing-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.landing-footer-brand {
+  flex: 1;
+  min-width: 200px;
+}
+
+.landing-footer-logo {
+  display: inline-block;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  margin-bottom: 6px;
+  transition: color 0.2s ease;
+}
+
+.landing-footer-logo:hover {
+  color: #096dd9;
+}
+
+.landing-footer-slogan {
+  margin: 0;
+  font-size: 13px;
+  color: #ffffff;
+  line-height: 1.5;
+}
+
+.landing-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.landing-footer-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-right: 4px;
+}
+
+.landing-footer-links a {
+  font-size: 13px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.landing-footer-links a:hover {
+  color: #1890ff;
+}
+
+.landing-footer-bottom {
+  padding: 16px 24px;
+  text-align: center;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.landing-footer-bottom p {
+  margin: 0;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .landing-footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 24px 16px 20px;
+    gap: 24px;
+  }
+
+  .landing-footer-brand {
+    min-width: 0;
+  }
+
+  .landing-footer-links {
+    justify-content: center;
+    gap: 8px 16px;
+  }
+
+  .landing-footer-label {
+    margin-right: 0;
+    margin-bottom: 4px;
+    width: 100%;
+  }
+
+  .landing-footer-bottom {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .landing-footer-inner {
+    padding: 20px 12px 16px;
+    gap: 20px;
+  }
+
+  .landing-footer-logo {
+    font-size: 16px;
+  }
+
+  .landing-footer-slogan {
+    font-size: 12px;
+  }
+
+  .landing-footer-links a,
+  .landing-footer-label {
+    font-size: 12px;
+  }
+
+  .landing-footer-bottom p {
+    font-size: 11px;
+  }
+}

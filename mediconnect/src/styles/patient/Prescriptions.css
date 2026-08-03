@@ -1,0 +1,217 @@
+/* ============================================
+   患者处方列表 — 卡片式设计
+   Impeccable product 准则：干净的层级，任务聚焦
+   ============================================ */
+
+.prescriptions-page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- 头部 ---------- */
+
+.prescriptions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.prescriptions-title {
+  margin: 0 0 2px !important;
+}
+
+.prescriptions-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: #999;
+}
+
+/* ---------- 列表容器 ---------- */
+
+.prescriptions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- 单张处方卡 ---------- */
+
+.prescription-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #f0f0f2;
+  border-radius: 14px;
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.prescription-card:hover {
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.prescription-card:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prescription-card {
+    transition: none;
+  }
+  .prescription-card:hover {
+    transform: none;
+  }
+}
+
+.prescription-card-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.prescription-card-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.prescription-card-no {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a2e;
+  font-family: ui-monospace, 'SF Mono', monospace;
+  letter-spacing: -0.01em;
+}
+
+.prescription-card-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.prescription-card-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.prescription-card-info {
+  margin-bottom: 8px;
+}
+
+.prescription-card-diag {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.prescription-card-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 12.5px;
+  color: #999;
+}
+
+.prescription-card-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.prescription-card-meta .anticon {
+  font-size: 12px;
+}
+
+/* ---------- 右侧操作区 ---------- */
+
+.prescription-card-action {
+  flex-shrink: 0;
+  margin-left: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.prescription-card-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f5f5f8;
+  color: #999;
+  font-size: 15px;
+  transition: all 0.2s ease;
+}
+
+.prescription-card:hover .prescription-card-arrow {
+  background: #2563eb;
+  color: #fff;
+}
+
+/* ---------- 空/加载状态 ---------- */
+
+.prescriptions-loading,
+.prescriptions-empty {
+  display: flex;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+/* ---------- 分页 ---------- */
+
+.prescriptions-pagination {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 40px;
+}
+
+/* ============================================
+   响应式
+   ============================================ */
+
+@media (max-width: 600px) {
+  .prescriptions-page {
+    padding: 0 12px;
+  }
+
+  .prescriptions-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .prescription-card {
+    padding: 14px 16px;
+    border-radius: 12px;
+  }
+
+  .prescription-card-no {
+    font-size: 13px;
+  }
+
+  .prescription-card-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .prescription-card-action {
+    display: none;
+  }
+}

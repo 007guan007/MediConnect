@@ -1,0 +1,162 @@
+/* 选择我们的优势 */
+.landing-advantage {
+  width: 100%;
+  padding: 56px 24px 64px;
+  background: #e8f4fc;
+}
+
+.landing-advantage-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.landing-advantage-title-wrap {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.landing-advantage-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+  letter-spacing: -0.3px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid #1890ff;
+  display: inline-block;
+}
+
+.landing-advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .landing-advantage-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .landing-advantage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.landing-advantage-card {
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.landing-advantage-card:hover {
+  box-shadow: 0 8px 24px rgba(24, 144, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+.landing-advantage-card-text {
+  background: #fff;
+  border: 1px solid rgba(24, 144, 255, 0.1);
+}
+
+.landing-advantage-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, #1890ff 0%, #69c0ff 100%);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 50%;
+  margin-bottom: 14px;
+}
+
+.landing-advantage-card-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0 0 10px;
+}
+
+.landing-advantage-card-desc {
+  font-size: 14px;
+  color: #595959;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.landing-advantage-card-stat {
+  background: linear-gradient(135deg, #096dd9 0%, #1890ff 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 140px;
+}
+
+.landing-advantage-stat-value {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.landing-advantage-stat-label {
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+/* Premium advantage refresh */
+.landing-advantage {
+  padding: 78px 24px 86px;
+  background:
+    radial-gradient(circle at 84% 0%, rgba(47, 128, 237, 0.1), transparent 28%),
+    #f6fbfb;
+}
+
+.landing-advantage-title {
+  color: var(--mc-ink);
+  font-size: 34px;
+  letter-spacing: 0;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.landing-advantage-card {
+  border-radius: var(--mc-radius);
+  box-shadow: var(--mc-shadow-soft);
+}
+
+.landing-advantage-card:hover {
+  box-shadow: var(--mc-shadow-card);
+  transform: translateY(-5px);
+}
+
+.landing-advantage-card-text {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--mc-line);
+}
+
+.landing-advantage-icon {
+  border-radius: var(--mc-radius);
+  background: linear-gradient(135deg, var(--mc-primary), var(--mc-accent));
+}
+
+.landing-advantage-card-title {
+  color: var(--mc-ink);
+}
+
+.landing-advantage-card-desc {
+  color: var(--mc-muted);
+}
+
+.landing-advantage-card-stat {
+  background:
+    linear-gradient(135deg, rgba(8, 47, 73, 0.96), rgba(15, 118, 110, 0.92));
+}

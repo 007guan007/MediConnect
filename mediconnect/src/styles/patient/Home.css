@@ -1,0 +1,452 @@
+/* ============================================
+   患者端首页 — Impeccable 设计系统
+   基于 impeccable craft + colorize 准则
+   ============================================ */
+
+/* ---------- 布局 ---------- */
+
+.patient-home-layout {
+  min-height: 100%;
+  background: #f5f7fa;
+}
+
+.patient-home-content {
+  padding: 24px 0 48px;
+}
+
+.patient-home-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.patient-home-section {
+  margin-bottom: 24px;
+}
+
+.patient-home-section:last-of-type {
+  margin-bottom: 0;
+}
+
+/* ---------- 用户信息卡 ---------- */
+
+.patient-home-user-card {
+  border-radius: 12px;
+}
+
+/* ============================================
+   功能入口卡片 — CSS Grid 四列布局
+   ============================================ */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* ---------- 卡片本体 ---------- */
+
+.feature-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  border-radius: 16px;
+  padding: 28px 24px 20px;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  /* impeccable: ease-out-expo 曲线代替默认 ease */
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: transparent;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.feature-card:active {
+  transform: translateY(-2px);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.03);
+  transition-duration: 0.12s;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .feature-card {
+    transition: none;
+  }
+  .feature-card:hover {
+    transform: none;
+  }
+  .feature-card:active {
+    transform: none;
+  }
+}
+
+/* ---------- 图标区 ---------- */
+
+.feature-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  /* impeccable: 每个卡片的 background 由行内 style 设置 */
+}
+
+.feature-card:hover .feature-card-icon {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card:hover .feature-card-icon {
+    transform: none;
+  }
+}
+
+.feature-card-icon-symbol {
+  font-size: 24px !important;
+}
+
+/* ---------- 文字区 ---------- */
+
+.feature-card-body {
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.feature-card-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #1a1a1a;
+  text-wrap: balance;
+}
+
+.feature-card-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #8c8c8c;
+  max-width: 65ch;  /* impeccable: line-length cap */
+}
+
+/* ---------- 操作按钮 ---------- */
+
+.feature-card-action {
+  border-top: 1px solid #f0f0f0;
+  padding-top: 16px;
+}
+
+.feature-card-btn {
+  display: block;
+  width: 100%;
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 每个卡片按钮颜色对应其图标色 — 通过 nth-child 控制 */
+
+.feature-card:nth-child(1) .feature-card-btn {
+  background: #1890ff;
+}
+.feature-card:nth-child(2) .feature-card-btn {
+  background: #52c41a;
+}
+.feature-card:nth-child(3) .feature-card-btn {
+  background: #fa8c16;
+}
+.feature-card:nth-child(4) .feature-card-btn {
+  background: #722ed1;
+}
+
+.feature-card:hover .feature-card-btn {
+  opacity: 0.92;
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card:hover .feature-card-btn {
+    transform: none;
+  }
+}
+
+/* ---------- 通用卡片（问诊记录等） ---------- */
+
+.patient-home-card {
+  border-radius: 12px;
+}
+
+/* ---------- 底部 ---------- */
+
+.patient-home-footer {
+  background: #fff;
+  border-top: 1px solid #f0f0f0;
+  padding: 16px 24px;
+  text-align: center;
+}
+
+.patient-home-footer .ant-row {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.patient-home-footer .ant-btn-link {
+  padding: 0;
+}
+
+/* ============================================
+   响应式
+   ============================================ */
+
+/* 平板：卡片列数自适应 */
+@media (max-width: 992px) {
+  .feature-grid {
+    gap: 16px;
+  }
+}
+
+/* 手机横屏 */
+@media (max-width: 768px) {
+  .patient-home-inner {
+    padding: 0 16px;
+  }
+
+  .patient-home-content {
+    padding: 16px 0 32px;
+  }
+
+  .patient-home-footer {
+    padding: 12px 16px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr); /* 两列 */
+    gap: 12px;
+  }
+
+  .feature-card {
+    padding: 20px 16px 16px;
+    border-radius: 14px;
+  }
+
+  .feature-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+
+  .feature-card-icon-symbol {
+    font-size: 20px !important;
+  }
+
+  .feature-card-title {
+    font-size: 15px;
+  }
+
+  .feature-card-desc {
+    font-size: 12.5px;
+  }
+
+  .feature-card-btn {
+    padding: 8px 0;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+}
+
+/* 手机竖屏 */
+@media (max-width: 480px) {
+  .patient-home-inner {
+    padding: 0 12px;
+  }
+
+  .patient-home-section {
+    margin-bottom: 20px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr; /* 单列 */
+    gap: 12px;
+  }
+
+  .feature-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+
+  .feature-card-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .feature-card-body {
+    flex: 1;
+    min-width: 0;
+    margin: 0 12px 0 14px;
+  }
+
+  .feature-card-title {
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+
+  .feature-card-desc {
+    font-size: 12px;
+  }
+
+  .feature-card-action {
+    width: 100%;
+    padding-top: 12px;
+    margin-top: 12px;
+    border-top: 1px solid #f0f0f0;
+  }
+}
+
+/* ---------- 患者端个人设置 ---------- */
+
+.patient-settings-wrap {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 480px) {
+  .patient-settings-wrap {
+    padding: 0 16px;
+  }
+}
+
+/* Premium patient workspace refresh */
+.patient-home-layout {
+  background: transparent;
+}
+
+.patient-home-content {
+  padding: 0 0 48px;
+}
+
+.patient-home-inner {
+  max-width: 1240px;
+}
+
+.patient-home-section:first-child {
+  padding: 26px 28px;
+  border: 1px solid var(--mc-line);
+  border-radius: var(--mc-radius);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(236, 253, 245, 0.72));
+  box-shadow: var(--mc-shadow-soft);
+}
+
+.patient-home-section:first-child .ant-typography {
+  color: var(--mc-ink);
+}
+
+.patient-home-section:first-child .ant-typography-secondary {
+  color: var(--mc-muted);
+}
+
+.patient-home-user-card,
+.patient-home-card {
+  border-radius: var(--mc-radius);
+  border-color: var(--mc-line);
+}
+
+.feature-grid {
+  gap: 18px;
+}
+
+.feature-card {
+  overflow: hidden;
+  min-height: 246px;
+  border-radius: var(--mc-radius);
+  border: 1px solid var(--mc-line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 252, 255, 0.92));
+  box-shadow: var(--mc-shadow-soft);
+}
+
+.feature-card::after {
+  content: '';
+  position: absolute;
+  inset: auto -24px -54px auto;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background: rgba(20, 184, 166, 0.08);
+  pointer-events: none;
+}
+
+.feature-card:hover {
+  border-color: rgba(15, 118, 110, 0.18);
+  box-shadow: var(--mc-shadow-card);
+}
+
+.feature-card-icon {
+  border-radius: var(--mc-radius);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.62);
+}
+
+.feature-card-title {
+  color: var(--mc-ink);
+}
+
+.feature-card-desc {
+  color: var(--mc-muted);
+}
+
+.feature-card-action {
+  border-top-color: rgba(30, 64, 89, 0.08);
+}
+
+.feature-card-btn {
+  border-radius: var(--mc-radius);
+  background: linear-gradient(135deg, var(--mc-primary), var(--mc-accent)) !important;
+  box-shadow: 0 10px 22px rgba(15, 118, 110, 0.16);
+}
+
+.patient-home-section .ant-alert-info {
+  background: rgba(236, 253, 245, 0.86);
+  border-color: rgba(15, 118, 110, 0.18);
+}
+
+.patient-home-section .ant-alert-warning {
+  background: rgba(255, 251, 235, 0.9);
+  border-color: rgba(245, 158, 11, 0.22);
+}
+
+.patient-home-footer {
+  background: transparent;
+  border-top-color: rgba(30, 64, 89, 0.08);
+}
+
+@media (max-width: 480px) {
+  .patient-home-section:first-child {
+    padding: 20px;
+  }
+
+  .feature-card {
+    min-height: 0;
+  }
+}

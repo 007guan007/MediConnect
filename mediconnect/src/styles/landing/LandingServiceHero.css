@@ -1,0 +1,149 @@
+/* 服务页 Hero：左文右图，供在线问诊/健康管理/药品咨询复用 */
+.service-hero {
+  width: 100%;
+  padding: 48px 24px 64px;
+  background: #fff;
+}
+
+.service-hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.service-hero-left {
+  flex: 1;
+  min-width: 280px;
+}
+
+.service-hero-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 12px;
+  letter-spacing: -0.3px;
+}
+
+.service-hero-subtitle {
+  font-size: 16px;
+  color: #595959;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+/* 要点列表：与 LandingIntro 勾选样式一致 */
+.service-hero-points {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+}
+
+.service-hero-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  color: #434343;
+  line-height: 1.65;
+  margin-bottom: 14px;
+}
+
+.service-hero-points li:last-child {
+  margin-bottom: 0;
+}
+
+.service-hero-points .service-hero-check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #1890ff;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.service-hero-cta-wrap {
+  margin: 0;
+}
+
+.service-hero-cta-primary {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #1890ff;
+  color: #fff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 10px;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.service-hero-cta-primary:hover {
+  background: #40a9ff;
+  transform: translateY(-1px);
+}
+
+.service-hero-cta-hint {
+  font-size: 13px;
+  color: #8c8c8c;
+  margin: 10px 0 0;
+}
+
+/* 在线问诊页：AI 辅助诊断提醒 */
+.service-hero-ai-note {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #999999;
+  line-height: 1.5;
+}
+
+.service-hero-ai-note strong {
+  color: #1890ff;
+  font-weight: 600;
+}
+
+/* 右侧视觉区 */
+.service-hero-right {
+  flex: 0 0 400px;
+  max-width: 100%;
+}
+
+.service-hero-visual {
+  width: 100%;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e6f4ff 0%, #bae0ff 100%);
+  box-shadow: 0 8px 24px rgba(24, 144, 255, 0.12);
+}
+
+@media (max-width: 768px) {
+  .service-hero-inner {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .service-hero-left {
+    min-width: 0;
+  }
+
+  .service-hero-right {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .service-hero-visual {
+    min-height: 220px;
+  }
+}

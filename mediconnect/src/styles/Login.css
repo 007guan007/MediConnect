@@ -1,0 +1,153 @@
+/* 登录页专用样式 - 医疗/健康风格 */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.62), transparent 20%),
+    radial-gradient(circle at 82% 12%, rgba(45, 212, 191, 0.28), transparent 24%),
+    linear-gradient(135deg, #083344 0%, #0f766e 50%, #e6fffb 100%);
+  background-attachment: fixed;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 40px 36px 32px;
+  border-radius: var(--mc-radius);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: var(--mc-shadow-float);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  animation: loginCardIn 0.4s ease;
+}
+
+@keyframes loginCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mc-primary-strong);
+  letter-spacing: 0.5px;
+}
+
+.login-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--mc-ink);
+  margin: 0 0 6px;
+  letter-spacing: -0.3px;
+}
+
+.login-subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: var(--mc-muted);
+  margin: 0 0 28px;
+  line-height: 1.4;
+}
+
+.login-form .form-item {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.login-form .form-item label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mc-ink);
+}
+
+.login-form .form-item input,
+.login-form .form-item select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--mc-radius);
+  border: 1px solid rgba(30, 64, 89, 0.16);
+  outline: none;
+  font-size: 15px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background: rgba(248, 252, 255, 0.82);
+}
+
+.login-form .form-item input:focus,
+.login-form .form-item select:focus {
+  border-color: var(--mc-primary);
+  box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.14);
+  background: #fff;
+}
+
+.login-form .form-item input::placeholder {
+  color: #bfbfbf;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 12px 0;
+  margin-top: 8px;
+  border: none;
+  border-radius: var(--mc-radius);
+  background: linear-gradient(135deg, var(--mc-primary), var(--mc-accent));
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+  box-shadow: 0 14px 28px rgba(15, 118, 110, 0.24);
+}
+
+.login-btn:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.login-btn:active {
+  transform: translateY(0);
+}
+
+.login-footer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(30, 64, 89, 0.1);
+  text-align: center;
+  font-size: 14px;
+  color: var(--mc-muted);
+}
+
+.login-footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.login-footer a {
+  color: var(--mc-primary-strong);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.login-footer a:hover {
+  color: var(--mc-primary);
+}
