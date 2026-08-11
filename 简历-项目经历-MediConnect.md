@@ -2,7 +2,7 @@
 
 ## 技术栈
 
-**前端：** React 18、React Router 6、Ant Design 5、Axios、ECharts、@ant-design/charts、Agora RTC SDK（agora-rtc-react / agora-rtc-sdk-ng）
+**前端：** React 18、React Router 6、Ant Design 5、Axios、ECharts、@ant-design/charts、Agora RTC SDK（agora-rtc-sdk-ng）
 
 **后端：** Node.js、Express、MySQL2、Multer、CORS、dotenv、morgan、agora-access-token、Axios（调用 DeepSeek API）
 
