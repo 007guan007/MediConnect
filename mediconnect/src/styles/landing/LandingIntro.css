@@ -169,6 +169,12 @@
 
 .landing-intro-list strong {
   color: var(--mc-ink);
+  white-space: nowrap;
+}
+
+.landing-intro-item {
+  flex: 1;
+  min-width: 0;
 }
 
 .landing-intro-cta-link {

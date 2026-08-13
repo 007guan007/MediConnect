@@ -15,15 +15,15 @@ function Intro() {
                     <ul className="landing-intro-list">
                         <li>
                             <span className="landing-intro-check" aria-hidden>✓</span>
-                            <strong>专业问诊</strong>：支持文字、语音、视频多种问诊方式，医生资质审核保障服务专业可靠，诊断建议与处方开具流程清晰。
+                            <span className="landing-intro-item"><strong>专业问诊</strong>：支持文字、语音、视频多种问诊方式，医生资质审核保障服务专业可靠，诊断建议与处方开具流程清晰。</span>
                         </li>
                         <li>
                             <span className="landing-intro-check" aria-hidden>✓</span>
-                            <strong>健康管理</strong>：上传体检报告、记录血压血糖与运动数据，平台生成个性化健康报告与养生建议，助力健康管理。
+                            <span className="landing-intro-item"><strong>健康管理</strong>：上传体检报告、记录血压血糖与运动数据，平台生成个性化健康报告与养生建议，助力健康管理。</span>
                         </li>
                         <li>
                             <span className="landing-intro-check" aria-hidden>✓</span>
-                            <strong>高效服务</strong>：药品信息查询与用药指导、处方药品在线预约与配送，问诊与购药闭环，提升就医与用药效率。
+                            <span className="landing-intro-item"><strong>高效服务</strong>：药品信息查询与用药指导、处方药品在线预约与配送，问诊与购药闭环，提升就医与用药效率。</span>
                         </li>
                     </ul>
                     <p className="landing-intro-cta">
