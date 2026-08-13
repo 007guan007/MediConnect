@@ -450,3 +450,60 @@
     min-height: 0;
   }
 }
+
+/* ============================================
+   患者端首页动态效果（克制，不干扰功能使用）
+   - 功能卡片交错入场
+   - 卡片内浮动粒子
+   ============================================ */
+
+/* ---------- 卡片交错入场 ---------- */
+
+.feature-card {
+  animation: mcPatientCardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.feature-card:nth-child(1) { animation-delay: 0.05s; }
+.feature-card:nth-child(2) { animation-delay: 0.15s; }
+.feature-card:nth-child(3) { animation-delay: 0.25s; }
+.feature-card:nth-child(4) { animation-delay: 0.35s; }
+
+@keyframes mcPatientCardIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 卡片内浮动粒子 ---------- */
+
+.feature-card-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.feature-card-particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: mcCardParticle 5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes mcCardParticle {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.5; }
+  50%      { transform: translate3d(0, -10px, 0); opacity: 0.9; }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card,
+  .feature-card:nth-child(n) {
+    animation: none;
+  }
+
+  .feature-card-particle {
+    animation: none;
+  }
+}

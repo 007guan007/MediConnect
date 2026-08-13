@@ -160,3 +160,64 @@
   background:
     linear-gradient(135deg, rgba(8, 47, 73, 0.96), rgba(15, 118, 110, 0.92));
 }
+
+/* ============================================
+   动态效果（落地页主页面）
+   - 文案卡片 3D 倾斜 + 鼠标光斑跟随
+   - 卡片滚动交错入场（.mc-reveal）
+   ============================================ */
+
+.landing-advantage-card-text {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+}
+
+.landing-advantage-card-text:hover {
+  transform: perspective(900px) translateY(-5px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+.landing-advantage-card-text::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.16), transparent 68%);
+  transform: translate(calc(var(--mx, 50%) - 50%), calc(var(--my, 30%) - 50%));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.landing-advantage-card-text:hover::before {
+  opacity: 1;
+}
+
+.landing-advantage-icon {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-advantage-card-text:hover .landing-advantage-icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-advantage-card-text,
+  .landing-advantage-card-text:hover {
+    transform: none;
+    transition: none;
+  }
+
+  .landing-advantage-card-text::before {
+    display: none;
+  }
+
+  .landing-advantage-card-text:hover .landing-advantage-icon {
+    transform: none;
+  }
+}

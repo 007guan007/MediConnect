@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../../styles/landing/LandingService.css';
+import { applyTilt, resetTilt } from '../../utils/animations';
 
 /**
  * 核心服务区块
@@ -40,7 +41,7 @@ function Service() {
   return (
     <section className="landing-service">
       <div className="landing-service-inner">
-        <div className="landing-service-title-wrap">
+        <div className="landing-service-title-wrap mc-reveal">
           <h2 className="landing-service-title">核心服务</h2>
           <p className="landing-service-subtitle">
             为患者提供在线问诊、健康管理与药品咨询等全方位医疗服务
@@ -52,9 +53,11 @@ function Service() {
             <Link
               key={item.to}
               to={item.to}
-              className={`landing-service-card ${activeIndex === index ? 'landing-service-card-highlight' : ''}`}
+              className={`landing-service-card mc-reveal ${activeIndex === index ? 'landing-service-card-highlight' : ''}`}
+              style={{ '--mc-delay': `${index * 0.12}s` }}
               onMouseEnter={() => setActiveIndex(index)}
-              onMouseLeave={() => setActiveIndex(null)}
+              onMouseMove={applyTilt}
+              onMouseLeave={(e) => { setActiveIndex(null); resetTilt(e); }}
             >
               <span className="landing-service-num">{item.num}</span>
               <span className="landing-service-icon" aria-hidden>{item.icon}</span>
@@ -63,7 +66,7 @@ function Service() {
           ))}
         </div>
 
-        <div className="landing-service-panel">
+        <div className="landing-service-panel mc-reveal" style={{ '--mc-delay': '0.08s' }}>
           <p className="landing-service-panel-desc">{current.desc}</p>
           <div className="landing-service-tags">
             {current.tags.map((tag) => (

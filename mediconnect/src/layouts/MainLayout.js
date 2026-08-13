@@ -139,7 +139,7 @@ function MainLayout({ role, children }) {
           </button>
         </div>
       </div>
-      <main className="layout-content">{children != null ? children : <Outlet />}</main>
+      <main className={`layout-content layout-content--${role}`}>{children != null ? children : <Outlet />}</main>
     </div>
   );
 }

@@ -230,3 +230,27 @@
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.18);
 }
+
+/* ============================================
+   动态效果（落地页主页面）
+   - 服务卡片 3D 倾斜
+   - 卡片滚动交错入场（.mc-reveal）
+   ============================================ */
+
+.landing-service-card {
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.18s ease-out, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.landing-service-card:hover {
+  transform: perspective(900px) translateY(-5px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-service-card,
+  .landing-service-card:hover {
+    transform: none;
+    transition: none;
+  }
+}

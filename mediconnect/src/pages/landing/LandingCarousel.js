@@ -79,6 +79,16 @@ function LandingCarousel() {
         ))}
       </div>
 
+      {/* 底部波浪分隔线（双层，错相流动） */}
+      <div className="landing-carousel-waves" aria-hidden="true">
+        <svg className="landing-carousel-wave landing-carousel-wave-1" viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0,50 C240,22 480,82 720,50 C960,18 1200,82 1440,50 L1440,90 L0,90 Z" />
+        </svg>
+        <svg className="landing-carousel-wave landing-carousel-wave-2" viewBox="0 0 1440 90" preserveAspectRatio="none">
+          <path d="M0,52 C300,84 600,26 900,52 C1140,82 1320,34 1440,52 L1440,90 L0,90 Z" />
+        </svg>
+      </div>
+
       <button
         type="button"
         className="landing-carousel-arrow landing-carousel-arrow-prev"

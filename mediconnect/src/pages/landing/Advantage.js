@@ -1,5 +1,6 @@
 import React from 'react';
 import '../../styles/landing/LandingAdvantage.css';
+import { applyTilt, resetTilt } from '../../utils/animations';
 
 /**
  * 选择我们的优势 - 首页展示模块
@@ -31,7 +32,7 @@ const textCards = [
 const statCards = [
   { value: '24小时', label: '在线问诊响应' },
   { value: '72小时', label: '内出具诊断建议' },
-  { value: '10+', label: '年医疗行业积淀' },
+  { value: '十年以上', label: '医疗行业积淀' },
   { value: '95%', label: '用户满意度' },
 ];
 
@@ -60,13 +61,23 @@ function Advantage() {
         <div className="landing-advantage-grid">
           {items.map((item, index) =>
             item.type === 'text' ? (
-              <div key={index} className="landing-advantage-card landing-advantage-card-text">
+              <div
+                key={index}
+                className="landing-advantage-card landing-advantage-card-text mc-reveal"
+                style={{ '--mc-delay': `${index * 0.07}s` }}
+                onMouseMove={applyTilt}
+                onMouseLeave={resetTilt}
+              >
                 <span className="landing-advantage-icon" aria-hidden>{item.data.icon}</span>
                 <h3 className="landing-advantage-card-title">{item.data.title}</h3>
                 <p className="landing-advantage-card-desc">{item.data.desc}</p>
               </div>
             ) : (
-              <div key={index} className="landing-advantage-card landing-advantage-card-stat">
+              <div
+                key={index}
+                className="landing-advantage-card landing-advantage-card-stat mc-reveal"
+                style={{ '--mc-delay': `${index * 0.07}s` }}
+              >
                 <span className="landing-advantage-stat-value">{item.data.value}</span>
                 <span className="landing-advantage-stat-label">{item.data.label}</span>
               </div>

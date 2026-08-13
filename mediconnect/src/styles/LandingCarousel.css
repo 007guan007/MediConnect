@@ -307,3 +307,84 @@
     font-size: 15px;
   }
 }
+
+/* ============================================
+   动态效果（落地页主页面）
+   - 底部波浪分隔线（双层错相流动）
+   - Hero 首屏文字交错入场
+   ============================================ */
+
+/* ---------- 底部波浪 ---------- */
+
+.landing-carousel-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landing-carousel-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+}
+
+.landing-carousel-wave-1 {
+  fill: rgba(255, 255, 255, 0.5);
+  animation: mcWaveDrift 11s linear infinite;
+}
+
+.landing-carousel-wave-2 {
+  fill: rgba(255, 255, 255, 0.22);
+  animation: mcWaveDrift 17s linear infinite reverse;
+}
+
+@keyframes mcWaveDrift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@media (max-width: 640px) {
+  .landing-carousel-waves {
+    height: 48px;
+  }
+}
+
+/* ---------- Hero 首屏文字交错入场 ---------- */
+
+.landing-carousel-title {
+  animation: mcHeroUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.landing-carousel-desc {
+  animation: mcHeroUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+.landing-carousel-cta {
+  animation: mcHeroUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+}
+
+@keyframes mcHeroUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-carousel-wave {
+    animation: none;
+  }
+
+  .landing-carousel-title,
+  .landing-carousel-desc,
+  .landing-carousel-cta {
+    animation: none;
+  }
+}

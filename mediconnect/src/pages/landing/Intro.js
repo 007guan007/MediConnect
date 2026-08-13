@@ -7,7 +7,7 @@ function Intro() {
     return (
         <section className="landing-intro">
             <div className="landing-intro-inner">
-                <div className="landing-intro-text">
+                <div className="landing-intro-text mc-reveal">
                     <h2 className="landing-intro-title">关于 MediConnect 医疗平台</h2>
                     <p className="landing-intro-para">
                         MediConnect 是一款面向在线医疗场景的平台，致力于为用户提供安全、便捷的问诊、健康管理与药品咨询服务。平台采用 B/S 架构，基于 React 与 Node.js 技术栈，实现用户管理、在线问诊、健康档案、药品咨询与配送及后台管理等功能，满足患者、医生与管理员多角色需求。
@@ -31,7 +31,7 @@ function Intro() {
                         <Link to="/about" className="landing-intro-cta-link">立即咨询 →</Link>
                     </p>
                 </div>
-                <div className="landing-intro-image">
+                <div className="landing-intro-image mc-reveal" style={{ '--mc-delay': '0.16s' }}>
                     <img src={introImage} alt="MediConnect 在线医疗平台" />
                 </div>
             </div>

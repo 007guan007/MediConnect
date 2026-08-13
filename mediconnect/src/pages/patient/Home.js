@@ -24,6 +24,35 @@ const { Content, Footer } = Layout;
 const { Title, Text } = Typography;
 
 /**
+ * 功能卡片内的浮动粒子（少量点缀，不干扰交互）
+ */
+function FeatureCardParticles({ color }) {
+  const dots = [
+    { left: '80%', top: '16%', size: 5 },
+    { left: '14%', top: '74%', size: 4 },
+    { left: '88%', top: '60%', size: 3 },
+  ];
+  return (
+    <span className="feature-card-particles" aria-hidden="true">
+      {dots.map((d, i) => (
+        <span
+          key={i}
+          className="feature-card-particle"
+          style={{
+            left: d.left,
+            top: d.top,
+            width: d.size,
+            height: d.size,
+            background: color,
+            animationDelay: `${-i * 1.6}s`,
+          }}
+        />
+      ))}
+    </span>
+  );
+}
+
+/**
  * 患者端首页：展示登录用户姓名、账号及真实问诊记录
  */
 function PatientHome() {
@@ -71,6 +100,7 @@ function PatientHome() {
           {/* （2）核心功能入口区 — CSS Grid 布局 */}
           <div className="patient-home-section feature-grid">
             <div className="feature-card" onClick={() => navigate('/patient/consultation')}>
+              <FeatureCardParticles color="#1890ff" />
               <div className="feature-card-icon" style={{ background: 'linear-gradient(135deg, #1890ff20, #1890ff08)' }}>
                 <MessageOutlined className="feature-card-icon-symbol" style={{ color: '#1890ff' }} />
               </div>
@@ -83,6 +113,7 @@ function PatientHome() {
               </div>
             </div>
             <div className="feature-card" onClick={() => navigate('/patient/health')}>
+              <FeatureCardParticles color="#52c41a" />
               <div className="feature-card-icon" style={{ background: 'linear-gradient(135deg, #52c41a20, #52c41a08)' }}>
                 <HeartOutlined className="feature-card-icon-symbol" style={{ color: '#52c41a' }} />
               </div>
@@ -95,6 +126,7 @@ function PatientHome() {
               </div>
             </div>
             <div className="feature-card" onClick={() => navigate('/patient/medicine')}>
+              <FeatureCardParticles color="#fa8c16" />
               <div className="feature-card-icon" style={{ background: 'linear-gradient(135deg, #fa8c1620, #fa8c1608)' }}>
                 <MedicineBoxOutlined className="feature-card-icon-symbol" style={{ color: '#fa8c16' }} />
               </div>
@@ -107,6 +139,7 @@ function PatientHome() {
               </div>
             </div>
             <div className="feature-card" onClick={() => navigate('/patient/prescriptions')}>
+              <FeatureCardParticles color="#722ed1" />
               <div className="feature-card-icon" style={{ background: 'linear-gradient(135deg, #722ed120, #722ed108)' }}>
                 <FormOutlined className="feature-card-icon-symbol" style={{ color: '#722ed1' }} />
               </div>

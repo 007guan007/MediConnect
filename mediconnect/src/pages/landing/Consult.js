@@ -31,7 +31,7 @@ function Consult() {
   return (
     <section className="landing-consult">
       <div className="landing-consult-inner">
-        <div className="landing-consult-banner">
+        <div className="landing-consult-banner mc-reveal">
           <div className="landing-consult-left">
             <span className="landing-consult-icon" aria-hidden>✓</span>
             <div className="landing-consult-text">

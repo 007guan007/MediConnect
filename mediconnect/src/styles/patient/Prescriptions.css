@@ -106,6 +106,18 @@
   height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
+  animation: mcDotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes mcDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.55; transform: scale(0.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prescription-card-dot {
+    animation: none;
+  }
 }
 
 .prescription-card-info {

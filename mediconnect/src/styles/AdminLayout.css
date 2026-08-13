@@ -37,7 +37,19 @@
 }
 
 .admin-menu .ant-menu-item-selected {
-  color: #fff;
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 非选中项悬停：文字变亮 + 背景高亮，深色侧边栏下清晰可见 */
+.admin-menu .ant-menu-item:not(.ant-menu-item-selected):hover {
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 选中项悬停：保持选中态不变 */
+.admin-menu .ant-menu-item-selected:hover {
+  color: rgba(255, 255, 255, 0.65);
   background: rgba(255, 255, 255, 0.1) !important;
 }
 

@@ -396,3 +396,23 @@
     padding-top: calc(74px + env(safe-area-inset-top, 0));
   }
 }
+
+/* ============================================
+   患者端全局轻量入场
+   路由切换时新页面统一淡入上移，与落地页动态效果衔接
+   ============================================ */
+
+.layout-content--patient > * {
+  animation: mcPageIn 0.45s ease both;
+}
+
+@keyframes mcPageIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layout-content--patient > * {
+    animation: none;
+  }
+}

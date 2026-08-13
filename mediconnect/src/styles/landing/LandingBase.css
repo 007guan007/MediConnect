@@ -17,3 +17,96 @@
     padding-bottom: calc(56px + env(safe-area-inset-bottom, 0));
   }
 }
+
+/* ============================================
+   滚动入场序列 .mc-reveal（安全模式）
+   默认完全可见；仅当 JS 可用时才先隐藏、
+   进入视口后浮现。避免 JS 异常时内容不可见。
+   ============================================ */
+
+.mc-reveal-init {
+  opacity: 0;
+}
+
+.mc-reveal.is-visible {
+  animation: mcRevealUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--mc-delay, 0s);
+  will-change: opacity, transform;
+}
+
+@keyframes mcRevealUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-reveal-init {
+    opacity: 1;
+  }
+
+  .mc-reveal.is-visible {
+    animation: none;
+  }
+}
+
+/* ============================================
+   炫酷动态背景（安全版）
+   - 全页漂浮粒子（fixed，不参与文档流）
+   - 鼠标跟随光晕（fixed，rAF 跟随）
+   关键：内容层 z-index 抬到粒子之上，避免遮挡与布局偏移
+   ============================================ */
+
+/* 落地页内容层统一抬到背景层之上（排除背景层与吸顶 header） */
+.landing > *:not(.landing-particles):not(.landing-cursor-glow):not(.landing-header) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- 鼠标跟随光晕 ---------- */
+
+.landing-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.12), transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform;
+  transition: opacity 0.3s ease;
+}
+
+/* ---------- 全页漂浮粒子 ---------- */
+
+.landing-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.landing-particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: mcParticleFloat ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes mcParticleFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.6; }
+  33%      { transform: translate3d(var(--mc-drift, 20px), -30px, 0) scale(1.15); opacity: 1; }
+  66%      { transform: translate3d(calc(var(--mc-drift, 20px) * -1), -12px, 0) scale(0.95); opacity: 0.7; }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-cursor-glow,
+  .landing-particles {
+    display: none;
+  }
+}
